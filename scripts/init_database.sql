@@ -32,23 +32,10 @@ GO
 USE DataWarehouse;
 GO
 
--- Create Bronze schema if it does not exist
-IF SCHEMA_ID('bronze') IS NULL
-BEGIN
-    EXEC('CREATE SCHEMA bronze');
-END;
-GO
+-- Create the 'bronze', 'silver', and 'gold' schemas
+CREATE SCHEMA bronze;
+Go  
+CREATE SCHEMA silver;
+Go
 
--- Create Silver schema if it does not exist
-IF SCHEMA_ID('silver') IS NULL
-BEGIN
-    EXEC('CREATE SCHEMA silver');
-END;
-GO
-
--- Create Gold schema if it does not exist
-IF SCHEMA_ID('gold') IS NULL
-BEGIN
-    EXEC('CREATE SCHEMA gold');
-END;
-GO
+CREATE SCHEMA gold;
